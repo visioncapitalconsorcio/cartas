@@ -48,6 +48,17 @@ jobs:
       - name: Coletar a tabela da LuME
         run: python3 coletor.py --saida cotas.json
 
+      - name: Coletar o fornecedor 2
+        # Login com a conta de parceiro, que so existe nos Secrets. Se falhar
+        # (senha trocada, site fora), a rodada segue: o site do cliente sai
+        # so com a LuME e o site do parceiro nem depende disto.
+        continue-on-error: true
+        env:
+          F2_URL: ${{ secrets.F2_URL }}
+          F2_EMAIL: ${{ secrets.F2_EMAIL }}
+          F2_SENHA: ${{ secrets.F2_SENHA }}
+        run: python3 coletor_f2.py --saida cotas-f2.json
+
       - name: Gerar o site
         env:
           # Se os Secrets nao existirem, valem os numeros do marcas/*.json
@@ -55,8 +66,20 @@ jobs:
           COMISSAO_CREDITO: ${{ secrets.COMISSAO_CREDITO }}
         run: python3 site.py --todas
 
+      - name: Gerar o site do cliente
+        # Sem o Secret AGIO_ENTRADA_CLIENTE, ou se a checagem final achar
+        # nome de fornecedor na pagina, este passo falha e /ofertas/ NAO e
+        # publicada nesta rodada. O site do parceiro segue normalmente.
+        continue-on-error: true
+        env:
+          AGIO_ENTRADA_CLIENTE: ${{ secrets.AGIO_ENTRADA_CLIENTE }}
+          TERMOS_PROIBIDOS: ${{ secrets.TERMOS_PROIBIDOS }}
+          F2_URL: ${{ secrets.F2_URL }}
+        run: python3 site_cliente.py cotas.json cotas-f2.json --saida site/ofertas
+
       - name: Guardar o cache de regras
-        # So o cache volta para o repositorio. O cotas.json NAO e comitado:
+        # So o cache volta para o repositorio. O cotas.json e o
+        # cotas-f2.json NAO sao comitados:
         # ele traz a entrada original da LuME e, comparada com a entrada do
         # site, entregaria o agio para quem abrisse o repositorio.
         # Se o push falhar, a publicacao segue assim mesmo.

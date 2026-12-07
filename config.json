@@ -35,10 +35,6 @@
   {
    "nome": "João Enryque",
    "fone": "35999904347"
-  },
-  {
-   "nome": "Gabriella Andrade",
-   "fone": "35984297375"
   }
  ],
  "consultores": {
@@ -49,10 +45,6 @@
   "joao": {
    "nome": "João Enryque",
    "fone": "35999904347"
-  },
-  "gabriella": {
-   "nome": "Gabriella Andrade",
-   "fone": "35984297375"
   }
  },
  "consultor_padrao": "leonardo"

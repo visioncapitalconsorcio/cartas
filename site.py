@@ -659,7 +659,7 @@ function abrir(cod) {
     '<div class="acoes">' +
       '<button id="copiar">Copiar mensagem para o cliente</button></div>' +
     '<div class="reservar"><h3>Reservar esta carta</h3>' +
-      '<p>Chame qualquer um dos três — todos atendem esta lista. A mensagem ' +
+      '<p>Chame qualquer um dos consultores — todos atendem esta lista. A mensagem ' +
       'já vai com o código da carta.</p>' +
       '<div class="cons">' + EQUIPE.map(p =>
         '<a href="https://wa.me/' + p.fone + '?text=' +
@@ -935,8 +935,8 @@ def pagina(cartas, cfg, segmentos, quando, equipe):
   <div class="pe">
     <div class="plantao">
       <div><b>Plantão de dúvidas</b><br>
-        Dúvida sobre uma carta específica? Chame qualquer um dos três com o
-        código em mãos.</div>
+        Dúvida sobre uma carta específica? Chame qualquer um dos consultores
+        com o código em mãos.</div>
       <div class="plantao-zaps">{plantao_html}</div>
     </div>
     <div class="bloco">

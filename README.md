@@ -1,7 +1,10 @@
-# Cartas contempladas — site do parceiro
+# Cartas contempladas — sites do parceiro e do cliente
 
-Coleta a tabela do Grupo LuME, precifica com o ágio da Vision e publica um
-catálogo estático para os parceiros credenciados.
+Coleta as cartas dos fornecedores, precifica com o ágio da Vision e publica
+dois catálogos estáticos:
+
+- `/cartas/` — parceiros credenciados (só LuME, com comissão);
+- `/cartas/ofertas/` — cliente final (todos os fornecedores, sem comissão).
 
 ## Como roda
 
@@ -19,6 +22,10 @@ de Brasília, e também sempre que alguém aperta **Run workflow**:
 na falta delas, do `marcas/*.json`. Em repositório público, cadastre os dois
 em **Settings › Secrets and variables › Actions** e deixe o JSON com valores
 de referência — assim a margem real não fica no código.
+
+Site do cliente: `AGIO_ENTRADA_CLIENTE` e `TERMOS_PROIBIDOS`. Fornecedor 2:
+`F2_URL`, `F2_EMAIL` e `F2_SENHA` — sem eles o site do cliente sai só com o
+primeiro fornecedor.
 
 ## Contatos e rodapé
 
