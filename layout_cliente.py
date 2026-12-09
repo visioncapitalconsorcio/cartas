@@ -339,6 +339,103 @@ footer a:hover{color:#fff}
 @media(max-width:900px){.rg{grid-template-columns:1fr 1fr}}
 @media(max-width:520px){.rg{grid-template-columns:1fr}.sec{padding:72px 0}}
 
+/* pré-análise: o diferencial */
+.pre{padding:84px 0 0}
+.pre-box{position:relative;overflow:hidden;border-radius:24px;padding:48px;color:#eef0f3;
+  background:radial-gradient(circle at 88% 12%,#2e3138 0%,#16181d 45%,#0d0f13 100%);
+  display:grid;grid-template-columns:1.05fr 1fr;gap:44px;align-items:center}
+.pre-box .tag{background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.2)}
+.pre-box .h2{color:#fff}
+.pre-box .h2 em{color:#b9bec7}
+.pre-box .sub{color:#c3c8d0}
+.pre-box .sub b{color:#fff}
+.pre-box .btn{margin-top:26px}
+.pre-selo{display:inline-flex;align-items:center;gap:14px;margin-top:26px;padding:14px 18px;border-radius:14px;
+  background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14)}
+.pre-selo b{font-size:34px;font-weight:800;letter-spacing:-.02em;line-height:1}
+.pre-selo span{font-size:14px;color:#c3c8d0;line-height:1.3}
+.pre-lista{list-style:none;display:grid;gap:12px}
+.pre-lista li{display:grid;grid-template-columns:44px 1fr;gap:14px;align-items:start;background:rgba(255,255,255,.05);
+  border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:16px}
+.pre-lista i{display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:#fff;color:var(--ink)}
+.pre-lista i svg{width:22px;height:22px}
+.pre-lista b{display:block;font-size:16px;color:#fff}
+.pre-lista span{font-size:14px;color:#b9bec7}
+.pre-mini{font-size:12.5px;color:#8f95a0;margin-top:14px}
+@media(max-width:900px){.pre-box{grid-template-columns:1fr;padding:30px 22px;gap:28px}}
+
+/* filtros em faixa acima da tabela */
+.cat{grid-template-columns:1fr!important;gap:18px}
+@media(min-width:901px){.filtros{position:static}}
+.fh{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.fh h3{margin:0}
+.fgrid{display:grid;grid-template-columns:1.25fr 1.5fr 1fr 1fr 1.1fr;gap:20px;align-items:start}
+.fgrid .fg{padding:0;border:0}
+.fgrid .segs{display:flex;gap:6px;flex-wrap:wrap}
+.fgrid .sg{height:40px;padding:0 12px;font-size:13.5px;gap:7px}
+.fgrid .sg .n{margin-left:2px}
+.fbase{display:flex;justify-content:flex-end;margin-top:14px}
+.fbase .limpar{width:auto;margin:0}
+@media(max-width:1100px){.fgrid{grid-template-columns:1fr 1fr 1fr}}
+@media(max-width:900px){.fgrid{grid-template-columns:1fr}.fgrid .sg{flex:1}.fbase .limpar{width:100%}}
+
+/* tabela de cartas */
+.tabela{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#fff;box-shadow:var(--sh)}
+.tb{width:100%;border-collapse:collapse;font-size:14.5px}
+.tb th{background:var(--soft);text-align:left;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);
+  padding:14px;font-weight:700;white-space:nowrap;user-select:none}
+.tb th.n,.tb td.n{text-align:right}
+.tb th[data-o]{cursor:pointer}
+.tb th[data-o]::after{content:" ↕";opacity:.45}
+.tb th.on{color:var(--ink)}
+.tb th.on::after{content:" ↓";opacity:1}
+.tb td{padding:13px 14px;border-top:1px solid var(--line);vertical-align:middle;font-variant-numeric:tabular-nums}
+.tb tbody tr:hover td{background:#fafbfc}
+.tb .cod{font-weight:700;font-size:13px;letter-spacing:.03em;white-space:nowrap}
+.tb .tp{display:inline-flex;align-items:center;gap:7px;font-weight:600;white-space:nowrap}
+.tb .tp svg{width:17px;height:17px;color:var(--muted)}
+.tb .adm-t{font-weight:600;color:var(--ink2);font-size:13px;letter-spacing:.03em;text-transform:uppercase}
+.tb .vc{font-weight:800;font-size:16px;white-space:nowrap}
+.tb .vb{font-weight:700;white-space:nowrap}
+.tb .pc{white-space:nowrap}
+.tb .escl{display:block;font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.tb .jt{text-align:center}
+.tb .jt input{width:18px;height:18px;accent-color:var(--ink);cursor:pointer}
+.tb .ac{white-space:nowrap}
+.acw{display:flex;gap:6px;justify-content:flex-end;align-items:center}
+.tb .ac .btn{height:38px;padding:0 14px;font-size:13.5px}
+.tb .ac .b-zap{width:38px;padding:0}
+@media(max-width:900px){
+  .tabela{border:0;box-shadow:none;background:transparent;border-radius:0}
+  .tb thead{display:none}
+  .tb,.tb tbody{display:block}
+  .tb tr{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px;background:#fff;border:1px solid var(--line);
+    border-radius:14px;padding:14px 16px;margin-bottom:12px}
+  .tb td{border:0;padding:0;text-align:left!important}
+  .tb td[data-l]::before{content:attr(data-l);display:block;font-size:10.5px;font-weight:700;letter-spacing:.1em;
+    text-transform:uppercase;color:var(--muted)}
+  .tb td.cod-c,.tb td.tp-c{grid-row:1}
+  .tb td.tp-c{text-align:right!important}
+  .tb td.tp-c::before,.tb td.cod-c::before{display:none!important}
+  .tb td.jt{grid-column:1/-1;display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted)}
+  .tb td.jt::before{display:none!important}
+  .tb td.jt::after{content:"Juntar com outras cartas"}
+  .tb td.ac{grid-column:1/-1;margin-top:6px}
+  .acw{display:grid;grid-template-columns:1fr auto;gap:8px}
+  .tb .ac .btn{height:44px}
+  .tb .ac .b-zap{width:44px;margin:0}
+}
+
+/* cabeçalho do detalhe, sem foto */
+.dt{aspect-ratio:auto!important;min-height:150px;background:radial-gradient(circle at 85% 20%,#2e3138,#0d0f13 70%)!important}
+.dt::after{display:none}
+.pre-n{background:#eef7f1!important;color:#14532d!important}
+.pre-n b{color:#0f3d22}
+.sobre .ft span:first-child{top:16px;bottom:auto}
+.sobre .credito{position:absolute;right:12px;bottom:12px;left:auto!important;background:rgba(0,0,0,.55)!important;
+  color:#e6e8ec;font-size:10.5px!important;font-weight:500!important;padding:4px 8px!important;border-radius:6px!important}
+.sobre .credito a{color:#fff}
+
 .zapf{position:fixed;right:20px;bottom:20px;z-index:44;width:60px;height:60px;border-radius:50%;background:var(--zap);
   display:grid;place-items:center;box-shadow:0 12px 30px rgba(31,174,91,.4);color:#fff;transition:bottom .25s}
 .zapf svg{width:30px;height:30px}
@@ -368,6 +465,15 @@ ICO = {
     "compart": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg>',
 }
 
+PERGUNTA_PRE = {
+    "p": "Preciso pagar algo para saber se posso comprar a carta?",
+    "r": ("Não. Antes de qualquer sinal ou entrada, a Vision faz uma pré-análise: confere se a "
+          "cota pode ser transferida para o seu nome, se a sua renda é compatível com as parcelas, "
+          "se você se enquadra nas regras da administradora e se o imóvel ou veículo que você quer "
+          "comprar é aceito pela carta. Se você não for elegível, não tem nenhum custo. A aprovação "
+          "final da transferência é sempre da administradora."),
+}
+
 UFS = "AC AL AP AM BA CE DF ES GO MA MT MS MG PA PB PR PE PI RJ RN RS RO RR SC SP SE TO".split()
 
 HTML = r"""<!DOCTYPE html>
@@ -391,7 +497,7 @@ HTML = r"""<!DOCTYPE html>
   <div class="w">
     <a class="logo" href="#topo" aria-label="Vision — início"><img src="__LOGO__" alt=""><b>VISION</b></a>
     <nav class="menu" aria-label="Seções">
-      <a href="#cartas">Cartas</a><a href="#como">Como funciona</a><a href="#vantagens">Vantagens</a>
+      <a href="#cartas">Cartas</a><a href="#preanalise">Pré-análise</a><a href="#como">Como funciona</a>
       <a href="#sobre">Quem somos</a><a href="#parceiro">Seja parceiro</a><a href="#duvidas">Dúvidas</a>
     </nav>
     <a class="btn b-cla" href="#cartas">Quero minha carta</a>
@@ -402,9 +508,9 @@ HTML = r"""<!DOCTYPE html>
 <section class="hero" id="topo">
   <div class="bg" style="background-image:url(img/hero-casa.jpg)"></div>
   <div class="w">
-    <span class="tag">Atualizado __QUANDO__</span>
+    <span class="tag">Pré-análise sem custo antes de qualquer pagamento</span>
     <h1><span>Cartas de crédito</span>já contempladas</h1>
-    <p>Imóvel ou veículo sem sorteio e sem espera. Escolha a carta, veja o custo total antes de decidir e use o crédito com o acompanhamento da Vision.</p>
+    <p>Imóvel ou veículo sem sorteio e sem espera. Antes de você dar qualquer sinal, a Vision confere se você é elegível à carta. Se não for, você não paga nada.</p>
     <div class="acts">
       <a class="btn b-cla" href="#cartas">__I_busca__ Ver cartas</a>
       <a class="btn b-out" href="#como">Como funciona</a>
@@ -419,23 +525,45 @@ HTML = r"""<!DOCTYPE html>
 
 <div class="w">
   <div class="bens">
+    <div class="bem"><i>__I_ok__</i><h3>Pré-análise sem custo</h3><p>Conferimos se você é elegível antes do sinal.</p></div>
     <div class="bem"><i>__I_relogio__</i><h3>Sem esperar sorteio</h3><p>A carta já foi contemplada: o crédito está liberado.</p></div>
     <div class="bem"><i>__I_olho__</i><h3>Custo total na tela</h3><p>Entrada, parcelas e custo final antes de você decidir.</p></div>
     <div class="bem"><i>__I_chave__</i><h3>Imóvel ou veículo</h3><p>Use o crédito na compra do bem, nas regras da administradora.</p></div>
-    <div class="bem"><i>__I_apoio__</i><h3>Acompanhamento</h3><p>Um consultor com você até a transferência da cota.</p></div>
   </div>
 </div>
+
+<section class="pre" id="preanalise">
+  <div class="w">
+    <div class="pre-box rv">
+      <div>
+        <span class="tag">Nosso diferencial</span>
+        <h2 class="h2">Pré-análise <em>antes de qualquer pagamento</em></h2>
+        <p class="sub">Antes de você negociar, dar sinal ou pagar a entrada, a Vision verifica se você é elegível à carta que escolheu. <b>Se você não for elegível, não tem nenhum custo.</b></p>
+        <div class="pre-selo"><b>R$ 0</b><span>de custo se você<br>não for elegível</span></div><br>
+        <a class="btn b-zap" href="__ZAP_PRE__" target="_blank" rel="noopener">__I_zap__ Quero minha pré-análise</a>
+        <p class="pre-mini">A aprovação final da transferência é sempre da administradora do consórcio.</p>
+      </div>
+      <ul class="pre-lista">
+        <li><i>__I_ok__</i><div><b>Transferência da cota</b><span>Se a cota pode ser transferida para o seu nome.</span></div></li>
+        <li><i>__I_ok__</i><div><b>Renda compatível</b><span>Se a sua renda comporta as parcelas da carta.</span></div></li>
+        <li><i>__I_ok__</i><div><b>Regras da administradora</b><span>Se você se enquadra nas exigências de quem administra o consórcio.</span></div></li>
+        <li><i>__I_ok__</i><div><b>O bem que você quer comprar</b><span>Se o imóvel ou o veículo é aceito por essa carta.</span></div></li>
+      </ul>
+    </div>
+  </div>
+</section>
 
 <section class="sec" id="cartas">
   <div class="w">
     <div class="cab rv">
       <span class="tag">Catálogo</span>
       <h2 class="h2">Cartas disponíveis <em>agora</em></h2>
-      <p class="sub">__N_TOTAL__ cartas de imóveis e veículos. Filtre pelo crédito, pela entrada e pela parcela que cabem no seu bolso.</p>
+      <p class="sub">__N_TOTAL__ cartas de imóveis e veículos, atualizadas __QUANDO__. Filtre pelo crédito, pela entrada e pela parcela que cabem no seu bolso.</p>
     </div>
     <div class="cat">
       <aside class="filtros" id="filtros" aria-label="Filtros">
-        <h3>__I_filtro__ Filtrar cartas <button class="fecha-f" id="fecha-f" aria-label="Fechar filtros">__I_fechar__</button></h3>
+        <div class="fh"><h3>__I_filtro__ Filtrar cartas</h3><button class="fecha-f" id="fecha-f" aria-label="Fechar filtros">__I_fechar__</button></div>
+        <div class="fgrid">
         <div class="fg"><span class="lb">Tipo</span>
           <div class="segs">
             <button class="sg on" data-seg="">__I_todas__ Todas <span class="n" data-n=""></span></button>
@@ -449,10 +577,11 @@ HTML = r"""<!DOCTYPE html>
             <button class="at" data-f="0-100000">Até 100 mil</button><button class="at" data-f="100000-300000">100 a 300 mil</button>
             <button class="at" data-f="300000-600000">300 a 600 mil</button><button class="at" data-f="600000-0">600 mil+</button>
           </div></div>
-        <div class="fg"><label for="emax">Entrada até</label><input class="inp" id="emax" inputmode="numeric" placeholder="R$ — qualquer valor"></div>
-        <div class="fg"><label for="pmax">Parcela até</label><input class="inp" id="pmax" inputmode="numeric" placeholder="R$ — qualquer valor"></div>
+        <div class="fg"><label for="emax">Entrada até</label><input class="inp" id="emax" inputmode="numeric" placeholder="Qualquer valor"></div>
+        <div class="fg"><label for="pmax">Parcela até</label><input class="inp" id="pmax" inputmode="numeric" placeholder="Qualquer valor"></div>
         <div class="fg"><label for="adm">Administradora</label><select class="inp" id="adm"><option value="">Todas</option>__OPC_ADM__</select></div>
-        <button class="btn b-lin b-sm limpar" id="limpar">Limpar filtros</button>
+        </div>
+        <div class="fbase"><button class="btn b-lin b-sm limpar" id="limpar">Limpar filtros</button></div>
       </aside>
       <div>
         <div class="topo-l">
@@ -466,8 +595,12 @@ HTML = r"""<!DOCTYPE html>
             <option value="credito-a">Menor crédito</option>
           </select>
         </div>
-        <div class="conta"><span><b id="conta">0</b> cartas encontradas</span><span class="ilus">Imagens meramente ilustrativas.</span></div>
-        <div class="grade" id="grade"></div>
+        <div class="conta"><span><b id="conta">0</b> cartas encontradas</span><span class="ilus">Clique em Detalhes para ver o custo total e as regras da carta.</span></div>
+        <div class="tabela"><table class="tb"><thead><tr>
+          <th>Código</th><th>Tipo</th><th>Administradora</th>
+          <th class="n" data-o="credito-d">Crédito</th><th class="n" data-o="entrada">Entrada</th>
+          <th class="n" data-o="parcela">Parcelas</th><th class="n">Custo total</th><th class="jt">Juntar</th><th></th>
+        </tr></thead><tbody id="grade"></tbody></table></div>
         <div class="vazio" id="vazio" hidden><b>Nenhuma carta com esses filtros</b>Tente outra faixa de crédito ou limpe os filtros.</div>
         <button class="btn b-pri" id="mais" hidden></button>
       </div>
@@ -481,12 +614,12 @@ HTML = r"""<!DOCTYPE html>
     <div class="cab rv"><span class="tag">Processo</span><h2 class="h2">Como funciona <em>a compra</em></h2>
       <p class="sub">Do primeiro contato ao crédito liberado, com um consultor do seu lado.</p></div>
     <div class="passos">
-      <article class="passo rv"><div class="ft" style="background-image:url(img/passos/escolha.jpg)"><span>1</span></div>
-        <div class="tx"><h3>Escolha a carta</h3><p>Filtre por crédito, entrada e parcela. Cada carta mostra o custo total.</p></div></article>
-      <article class="passo rv"><div class="ft" style="background-image:url(img/escritorio-equipe.jpg);background-position:center 35%"><span>2</span></div>
-        <div class="tx"><h3>Fale com um consultor</h3><p>Chame no WhatsApp com o código. Confirmamos a disponibilidade na hora.</p></div></article>
+      <article class="passo rv"><div class="ft" style="background-image:url(img/escritorio-equipe.jpg);background-position:center 35%"><span>1</span></div>
+        <div class="tx"><h3>Escolha a carta</h3><p>Ache a carta na tabela e chame um consultor no WhatsApp com o código.</p></div></article>
+      <article class="passo rv"><div class="ft" style="background-image:url(img/passos/escolha.jpg)"><span>2</span></div>
+        <div class="tx"><h3>Pré-análise sem custo</h3><p>Antes de qualquer pagamento, conferimos renda, regras e o bem que você quer comprar.</p></div></article>
       <article class="passo rv"><div class="ft" style="background-image:url(img/passos/documentos.jpg)"><span>3</span></div>
-        <div class="tx"><h3>Documentação e transferência</h3><p>A administradora analisa o seu cadastro e transfere a cota para o seu nome.</p></div></article>
+        <div class="tx"><h3>Sinal e transferência</h3><p>Só depois de elegível você dá o sinal. A administradora transfere a cota para o seu nome.</p></div></article>
       <article class="passo rv"><div class="ft" style="background-image:url(img/chaves.jpg)"><span>4</span></div>
         <div class="tx"><h3>Crédito liberado</h3><p>Com a cota no seu nome, você usa o crédito no imóvel ou no veículo.</p></div></article>
     </div>
@@ -499,6 +632,7 @@ HTML = r"""<!DOCTYPE html>
       <p class="sub">A diferença entre comprar com uma carta já contemplada e financiar no banco.</p></div>
     <div class="vs">
       <div class="vsc bom rv"><h3>Carta contemplada <small>Recomendado</small></h3><ul>
+        <li>__I_ok__<div><b>Pré-análise antes do sinal</b><span>Com a Vision, você sabe se é elegível antes de pagar qualquer valor.</span></div></li>
         <li>__I_ok__<div><b>Sem juros de financiamento</b><span>O custo do consórcio é a taxa de administração, já dentro das parcelas.</span></div></li>
         <li>__I_ok__<div><b>Crédito já liberado</b><span>Sem esperar sorteio nem dar lance.</span></div></li>
         <li>__I_ok__<div><b>Custo total conhecido</b><span>Entrada mais parcelas: você sabe quanto vai pagar no fim.</span></div></li>
@@ -517,16 +651,16 @@ HTML = r"""<!DOCTYPE html>
 <section class="sec" id="sobre">
   <div class="w">
     <div class="sobre">
-      <div class="ft rv" style="background-image:url(img/escritorio-equipe.jpg)"><span>Nosso escritório em Passos · MG</span></div>
+      <div class="ft rv" role="img" aria-label="Vista aérea do centro de Passos, MG" style="background-image:url(img/passos-cidade.jpg);background-position:center"><span>Passos · MG — onde fica o nosso escritório</span><span class="credito">Foto: Enio1966 · <a href="https://commons.wikimedia.org/wiki/File:Passos_-_Regi%C3%A3o_central_de_Passos,_com_Pra%C3%A7a_da_Matriz_(no_centro).jpg" target="_blank" rel="noopener">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a></span></div>
       <div class="rv">
         <span class="tag">Quem somos</span>
         <h2 class="h2">Crédito não é favor. <em>É estratégia.</em></h2>
-        <p class="sub">A Vision é uma assessoria de crédito de Passos, Minas Gerais. Trabalhamos com crédito empresarial e com cartas de consórcio contempladas, ajudando cada cliente a encontrar a opção que cabe no bolso e no plano.</p>
-        <p class="sub">Selecionamos as cartas, mostramos o custo real de cada uma e acompanhamos a transferência até o crédito estar liberado no seu nome.</p>
+        <p class="sub">A Vision é uma assessoria de crédito com escritório em Passos, no Sudoeste de Minas Gerais. Trabalhamos com crédito empresarial e com cartas de consórcio contempladas, ajudando cada cliente a encontrar a opção que cabe no bolso e no plano.</p>
+        <p class="sub">Selecionamos as cartas, fazemos a pré-análise antes de qualquer pagamento, mostramos o custo real de cada uma e acompanhamos a transferência até o crédito estar liberado no seu nome.</p>
         <div class="dados-v">
+          <div><b>Pré-análise</b><span>Elegibilidade conferida antes do sinal.</span></div>
           <div><b>Transparência</b><span>Custo total na tela, sem letra miúda.</span></div>
           <div><b>Atendimento próximo</b><span>Você fala direto com um consultor.</span></div>
-          <div><b>Análise da carta</b><span>Conferimos as regras da administradora.</span></div>
         </div>
       </div>
     </div>
@@ -584,7 +718,7 @@ HTML = r"""<!DOCTYPE html>
   <div class="bg" style="background-image:url(img/hero-casa.jpg)"></div>
   <div class="w rv">
     <h2>Pronto para sair do aluguel ou trocar de carro?</h2>
-    <p>Fale com um consultor e descubra a carta ideal para você. Sem compromisso.</p>
+    <p>Fale com um consultor e faça a sua pré-análise. Se você não for elegível, não paga nada.</p>
     <div class="acts">
       <a class="btn b-zap" href="__ZAP_GERAL__" target="_blank" rel="noopener">__I_zap__ Falar no WhatsApp</a>
       <a class="btn b-out" href="#cartas">Ver cartas</a>
@@ -597,11 +731,11 @@ HTML = r"""<!DOCTYPE html>
     <div class="rg">
       <div><a class="logo" href="#topo" style="margin-bottom:16px"><img src="__LOGO__" alt=""><b>VISION</b></a>
         <p>__ENDERECO__</p><p style="margin-top:6px">CNPJ __CNPJ__</p></div>
-      <div><h4>Navegação</h4><a href="#cartas">Cartas</a><a href="#como">Como funciona</a><a href="#sobre">Quem somos</a><a href="#parceiro">Seja parceiro</a><a href="#duvidas">Dúvidas</a></div>
+      <div><h4>Navegação</h4><a href="#cartas">Cartas</a><a href="#preanalise">Pré-análise</a><a href="#como">Como funciona</a><a href="#sobre">Quem somos</a><a href="#parceiro">Seja parceiro</a><a href="#duvidas">Dúvidas</a></div>
       <div><h4>Atendimento</h4>__CONS_LINKS__<p style="margin-top:6px">__HORARIO__</p></div>
       <div><h4>Redes</h4><a href="https://instagram.com/__INSTA__" target="_blank" rel="noopener">Instagram @__INSTA__</a></div>
     </div>
-    <p class="legal">A Vision não é administradora de consórcio nem instituição financeira. Intermediamos a negociação de cotas de consórcio já contempladas; a transferência da cota depende da análise e da aprovação da administradora. As cartas saem da lista ao longo do dia e a disponibilidade é confirmada no momento da reserva. O custo total é a soma da entrada com as parcelas restantes; a taxa de transferência da administradora é cobrada à parte. Imagens meramente ilustrativas. © Vision · Passos/MG</p>
+    <p class="legal">A Vision não é administradora de consórcio nem instituição financeira. Intermediamos a negociação de cotas de consórcio já contempladas; a transferência da cota depende da análise e da aprovação da administradora. A pré-análise da Vision é feita antes de qualquer pagamento e não substitui a aprovação final da administradora. As cartas saem da lista ao longo do dia e a disponibilidade é confirmada no momento da reserva. O custo total é a soma da entrada com as parcelas restantes; a taxa de transferência da administradora é cobrada à parte. Imagens meramente ilustrativas. Foto de Passos: Enio1966, Wikimedia Commons, CC BY-SA 4.0. © Vision · Passos/MG</p>
   </div>
 </footer>
 
@@ -634,11 +768,10 @@ const brl2 = n => 'R$ ' + n.toLocaleString('pt-BR', {minimumFractionDigits: 2, m
 const num = s => +String(s).replace(/\D/g, '') || 0;
 const ROT = {imovel: 'Imóvel', veiculo: 'Veículo'};
 const ICO = CFG.ico;
-const foto = c => 'img/cartas/' + c.seg + '-' + (1 + (parseInt(c.cod.replace(/\W/g, ''), 36) % 6)) + '.jpg';
 const zapUrl = (fone, txt) => 'https://wa.me/' + fone + '?text=' + encodeURIComponent(txt);
 const linhaParc = c => c.parc ? c.parc : c.parcelas + 'x ' + brl2(c.valorParcela);
 const msgCarta = (nome, c) => 'Olá, ' + nome + '! Tenho interesse na carta ' + c.cod + ' (' + ROT[c.seg] + ' · ' + c.adm +
-  '): crédito ' + brl(c.credito) + ', entrada ' + brl(c.entradaFinal) + ', ' + linhaParc(c) + '. Ela ainda está disponível?';
+  '): crédito ' + brl(c.credito) + ', entrada ' + brl(c.entradaFinal) + ', ' + linhaParc(c) + '. Ela ainda está disponível? Quero fazer a pré-análise.';
 const JUNTA = new Set();
 
 /* topo */
@@ -650,7 +783,7 @@ $$('.menu a').forEach(a => a.addEventListener('click', () => nav.classList.remov
 
 /* filtros */
 const F = {seg: '', cmin: 0, cmax: 0, emax: 0, pmax: 0, adm: '', q: '', ordem: 'peso'};
-const LOTE = 24; let mostra = LOTE;
+const LOTE = 30; let mostra = LOTE;
 const ORD = {
   peso: (a, b) => a.peso - b.peso, entrada: (a, b) => a.entradaFinal - b.entradaFinal,
   parcela: (a, b) => a.valorParcela - b.valorParcela, 'credito-d': (a, b) => b.credito - a.credito,
@@ -665,19 +798,18 @@ const passa = (c, ignora) =>
 
 function cartao(c) {
   const p = CFG.equipe[0];
-  return '<article class="carta">' +
-    '<div class="ft" data-abre="' + c.cod + '" style="background-image:url(' + foto(c) + ')" role="button" tabindex="0" aria-label="Ver carta ' + c.cod + '">' +
-      '<span class="selo l">' + ICO[c.seg] + ROT[c.seg] + '</span><span class="selo r">' + c.cod + '</span>' +
-      (c.parc ? '<span class="esc">Parcela escalonada</span>' : '') + '</div>' +
-    '<div class="cp"><div class="adm">' + esc(c.adm) + '</div>' +
-      '<div class="rot">Crédito</div><div class="cred">' + brl(c.credito) + '</div>' +
-      '<div class="dados"><div class="ln"><span>Entrada</span><b>' + brl(c.entradaFinal) + '</b></div>' +
-      '<div class="ln"><span>Parcela</span><b>' + brl2(c.valorParcela) + '</b></div>' +
-      '<div class="ln"><span>Prazo</span><b>' + c.parcelas + 'x</b></div></div>' +
-      '<div class="acoes-c"><button class="btn b-pri b-sm" data-abre="' + c.cod + '">Ver detalhes</button>' +
-      '<a class="btn b-zap b-sm" href="' + zapUrl(p.fone, msgCarta(p.nome.split(' ')[0], c)) + '" target="_blank" rel="noopener" aria-label="WhatsApp sobre a carta ' + c.cod + '">' + ICO.zap + '</a></div>' +
-      '<label class="junta"><input type="checkbox" data-junta="' + c.cod + '"' + (JUNTA.has(c.cod) ? ' checked' : '') + '> Juntar com outras cartas</label>' +
-    '</div></article>';
+  return '<tr>' +
+    '<td class="cod-c"><span class="cod">' + c.cod + '</span></td>' +
+    '<td class="tp-c"><span class="tp">' + ICO[c.seg] + ROT[c.seg] + '</span></td>' +
+    '<td data-l="Administradora" class="adm-t">' + esc(c.adm) + '</td>' +
+    '<td data-l="Crédito" class="n"><span class="vc">' + brl(c.credito) + '</span></td>' +
+    '<td data-l="Entrada" class="n"><span class="vb">' + brl(c.entradaFinal) + '</span></td>' +
+    '<td data-l="Parcelas" class="n pc">' + c.parcelas + 'x ' + brl2(c.valorParcela) + (c.parc ? '<span class="escl">escalonada</span>' : '') + '</td>' +
+    '<td data-l="Custo total" class="n"><span class="vb">' + brl(c.custoTotal) + '</span></td>' +
+    '<td class="jt"><input type="checkbox" data-junta="' + c.cod + '" aria-label="Juntar a carta ' + c.cod + ' com outras"' + (JUNTA.has(c.cod) ? ' checked' : '') + '></td>' +
+    '<td class="ac"><div class="acw"><button class="btn b-pri b-sm" data-abre="' + c.cod + '">Detalhes</button>' +
+      '<a class="btn b-zap b-sm" href="' + zapUrl(p.fone, msgCarta(p.nome.split(' ')[0], c)) + '" target="_blank" rel="noopener" aria-label="WhatsApp sobre a carta ' + c.cod + '">' + ICO.zap + '</a></div></td>' +
+  '</tr>';
 }
 
 function render() {
@@ -713,7 +845,9 @@ $$('.at').forEach(a => a.onclick = () => {
 });
 $('#adm').onchange = e => { F.adm = e.target.value; reset(); };
 $('#q').addEventListener('input', e => { F.q = e.target.value.trim().toLowerCase(); reset(); });
-$('#ordem').onchange = e => { F.ordem = e.target.value; reset(); };
+const marcaOrdem = () => $$('.tb th[data-o]').forEach(t => t.classList.toggle('on', t.dataset.o === F.ordem));
+$('#ordem').onchange = e => { F.ordem = e.target.value; marcaOrdem(); reset(); };
+$$('.tb th[data-o]').forEach(t => t.onclick = () => { F.ordem = t.dataset.o; $('#ordem').value = F.ordem; marcaOrdem(); reset(); });
 $('#limpar').onclick = () => {
   Object.assign(F, {seg: '', cmin: 0, cmax: 0, emax: 0, pmax: 0, adm: ''});
   ['#cmin', '#cmax', '#emax', '#pmax'].forEach(s => $(s).value = ''); $('#adm').value = '';
@@ -733,7 +867,7 @@ function abrir(cod, semHash) {
   const regras = c.r === undefined ? '' : REGRAS[c.r];
   const url = location.href.split('#')[0] + '#carta-' + c.cod;
   dlg.innerHTML =
-    '<div class="dt" style="background-image:url(' + foto(c) + ')"><div class="tt"><small>' + ROT[c.seg] + ' · ' + esc(c.adm) + ' · ' + c.cod + '</small>' +
+    '<div class="dt"><div class="tt"><small>' + ROT[c.seg] + ' · ' + esc(c.adm) + ' · ' + c.cod + '</small>' +
     '<b>' + brl(c.credito) + '</b></div><button class="fecha" aria-label="Fechar">' + ICO.fechar + '</button></div>' +
     '<div class="dc">' +
       '<div class="ln big"><span>Entrada</span><b>' + brl(c.entradaFinal) + '</b></div>' +
@@ -741,6 +875,7 @@ function abrir(cod, semHash) {
       '<div class="ln"><span>Total das parcelas</span><b>' + brl(c.parcelasTotal) + '</b></div>' +
       '<div class="ln big"><span>Custo total</span><b>' + brl(c.custoTotal) + '</b></div>' +
       (c.taxa ? '<div class="ln"><span>Taxa de transferência</span><b>' + brl2(c.taxa) + '</b></div>' : '') +
+      '<p class="nota pre-n"><b>Pré-análise sem custo:</b> antes de qualquer sinal ou entrada, conferimos se você pode assumir esta carta (transferência, renda, regras da administradora e o bem que você quer comprar). Se você não for elegível, não paga nada.</p>' +
       '<p class="nota">O custo total soma a entrada e todas as parcelas restantes. A taxa de transferência é cobrada pela administradora, à parte. A disponibilidade é confirmada no momento da reserva.</p>' +
       (regras ? '<details class="regras"><summary>Regras de uso da administradora</summary><pre>' + esc(regras) + '</pre></details>'
               : '<p class="nota">Regras de uso desta administradora: confirme com o consultor antes de fechar.</p>') +
@@ -854,8 +989,9 @@ def montar(ctx):
     total_txt = (f"R$ {total / 1e9:.1f} bi".replace(".", ",") if total >= 1e9
                  else f"R$ {round(total / 1e6)} mi")
     adms = sorted({c["adm"] for c in cartas})
+    perguntas = [PERGUNTA_PRE] + list(cfg.get("faq") or [])
     faq = "".join(f'<details><summary>{E(q["p"])}</summary><p>{E(q["r"])}</p></details>'
-                  for q in cfg.get("faq") or [])
+                  for q in perguntas)
     insta = (cfg.get("instagram") or "").lstrip("@")
     principal = equipe[0]
     js_cfg = {
@@ -873,6 +1009,7 @@ def montar(ctx):
         "__OPC_UF__": "".join(f"<option{' selected' if u == 'MG' else ''}>{u}</option>" for u in UFS),
         "__EQUIPE__": "".join(pessoa(p) for p in equipe),
         "__FAQ__": faq,
+        "__ZAP_PRE__": E(zap(principal["fone"], "Olá! Vim pelo site e quero fazer a pré-análise para saber se sou elegível a uma carta contemplada.")),
         "__ZAP_GERAL__": E(zap(principal["fone"], "Olá! Vim pelo site e quero ajuda para escolher uma carta contemplada.")),
         "__ENDERECO__": E(cfg.get("endereco", "")),
         "__CNPJ__": E(cfg.get("cnpj", "")),
