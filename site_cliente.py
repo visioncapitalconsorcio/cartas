@@ -152,157 +152,33 @@ def trocar(html, velho, novo, vezes=1):
     return html.replace(velho, novo)
 
 
-def js_catalogo(cartas, equipe):
-    """JS do catálogo do parceiro, sem nada de comissão e com lista em lotes."""
+def pagina_cliente(cartas, cfg, equipe, quando):
+    # Regras de uso se repetem por administradora: uma tabela só, e cada
+    # carta guarda o índice.
     regras, idx = [], {}
     for c in cartas:
         t = c.get("regras") or ""
         if t and t not in idx:
             idx[t] = len(regras)
             regras.append(t)
-    contagem = {c["adm"] for c in cartas}
-    js = P.JS
-    js = trocar(js, "const CARTAS = __CARTAS__;",
-                "const REGRAS = " + json.dumps(regras, ensure_ascii=False) +
-                ";\nconst CARTAS = " + dados_js(cartas, idx) +
-                ".map(c => (c.regras = c.r === undefined ? '' : REGRAS[c.r], c));")
-    js = (js.replace("__ROT__", json.dumps(P.SEG_ROTULO, ensure_ascii=False))
-            .replace("__EQUIPE__", json.dumps(
-                [{"nome": p["nome"], "fone": p["fone"]} for p in equipe],
-                ensure_ascii=False))
-            .replace("__CORES__", json.dumps({a: P.cor_adm(a) for a in contagem},
-                                             ensure_ascii=False))
-            .replace("__ICONES__", json.dumps(P.ICONE_SEG, ensure_ascii=False))
-            .replace("__ZAP__", json.dumps(P.ZAP_SVG)))
-
-    js = trocar(js, "'<p>Chame qualquer um dos consultores — todos atendem "
-                    "esta lista. A mensagem ' +",
-                "'<p>Fale com um dos nossos consultores. A mensagem ' +")
-    js = trocar(js, "Custo total do cliente", "Custo total")
-    js = trocar(js, "    '<span class=\"dir\" data-com><span class=\"cel-k\">"
-                    "Sua comissão</span>' +\n      '<span class=\"val\">R$ ' "
-                    "+ brl0(c.comissao) + '</span></span>' +\n", "")
-    js = trocar(js, "      '<div class=\"lin\" data-com><span class=\"k\">Sua "
-                    "comissão</span>' +\n        '<span class=\"v\">R$ ' + "
-                    "brl(c.comissao) + '</span></div>' +\n",
-                "      (c.taxa ? '<div class=\"lin\"><span class=\"k\">Taxa de "
-                "transferência</span><span class=\"v\">R$ ' + brl(c.taxa) + "
-                "'</span></div>' : '') +\n")
-    js = trocar(js, "    comissao: (a, b) => b.comissao - a.comissao,\n", "")
-    js = trocar(js, "try { modoEl.checked = localStorage.getItem('modoCliente')"
-                    " === '1'; } catch (e) {}", "modoEl.checked = true;")
-    js = trocar(js, "  if (c) optComissao.remove();\n"
-                    "  else if (!optComissao.parentNode) "
-                    "ordemEl.appendChild(optComissao);\n", "")
-    js = trocar(js, "  try { localStorage.setItem('modoCliente', c ? '1' : '0');"
-                    " } catch (e) {}\n", "")
-    js = trocar(js, "ordemEl.querySelector('option[value=\"comissao\"]')", "null")
-    js = js.replace("optComissao", "optX")
-    js = trocar(js, "  if (c && ordemEl.value === 'comissao') ordemEl.value = 'peso';\n", "")
-    js = trocar(js, "      (c.regras ? '<p class=\"aviso-taxa\">A taxa de "
-                    "transferência é cobrada ' +",
-                "      (c.regras || c.taxa ? '<p class=\"aviso-taxa\">A taxa "
-                "de transferência é cobrada ' +")
-    js = trocar(js, "  lista.innerHTML = r.map(linha).join('');",
-                "  if (!__mesmo) MOSTRA = " + str(LOTE) + ";\n"
-                "  __mesmo = false;\n"
-                "  lista.innerHTML = r.slice(0, MOSTRA).map(linha).join('');\n"
-                "  maisEl.hidden = r.length <= MOSTRA;\n"
-                "  maisEl.textContent = 'Mostrar mais ' + Math.min(" + str(LOTE)
-                + ", r.length - MOSTRA) + ' de ' + (r.length - MOSTRA) + ' cartas';")
-    js = trocar(js, "const F = { seg: '', adm: '', de: 0, ate: 0, q: '' };",
-                "const F = { seg: '', adm: '', de: 0, ate: 0, q: '' };\n"
-                "let MOSTRA = " + str(LOTE) + ", __mesmo = false;\n"
-                "const maisEl = document.getElementById('mais');\n"
-                "maisEl.onclick = () => { MOSTRA += " + str(LOTE) +
-                "; __mesmo = true; render(); };")
-    return js
-
-
-def filtros_e_lista(cartas):
-    """Mesma marcação que o JS do catálogo espera (ids e classes do site.py)."""
-    contagem = {}
-    for c in cartas:
-        contagem[c["adm"]] = contagem.get(c["adm"], 0) + 1
-    ordenadas = sorted(contagem, key=lambda a: (-contagem[a], a))
-    segs = sorted({c["seg"] for c in cartas})
-    pills = '<button class="pill on" data-seg="">Todas<span class="n"></span></button>'
-    pills += "".join(
-        f'<button class="pill" data-seg="{s}">{P.ICONE_SEG.get(s, "")}'
-        f'{P.SEG_ROTULO.get(s, s.title())}<span class="n"></span></button>'
-        for s in segs)
-    faixas = "".join(f'<button class="pill faixa" data-faixa="{v}">{r}</button>'
-                     for v, r in P.FAIXAS)
-    marcas = "".join(
-        f'<button class="marca-f{"" if i < 6 else " extra"}" data-adm="{html.escape(a)}"'
-        f'{"" if i < 6 else " hidden"}><i style="background:{P.cor_adm(a)}"></i>'
-        f'{html.escape(a)}</button>' for i, a in enumerate(ordenadas))
-    return f'''<div class="filtros">
-  <div class="filtros-in">
-    <div class="fl"><span class="rot">Segmento</span>{pills}
-      <button class="btn-filtros" id="btn-filtros">Filtros
-        <span class="n2" id="n-filtros" hidden>0</span></button></div>
-    <div class="fl secundaria"><span class="rot">Crédito</span>{faixas}
-      <div class="campo"><span>De</span><input id="de" type="text" inputmode="numeric" placeholder="mín."></div>
-      <div class="campo"><span>Até</span><input id="ate" type="text" inputmode="numeric" placeholder="máx."></div></div>
-    <div class="fl secundaria"><span class="rot">Administradora</span>{marcas}
-      <button class="mais-marcas" id="mais-marcas">todas as administradoras</button></div>
-    <div class="fl">
-      <input id="q" type="search" placeholder="Buscar por código ou administradora">
-      <select id="ordem">
-        <option value="peso">Menor entrada sobre o crédito</option>
-        <option value="entrada">Menor entrada</option>
-        <option value="parcela">Menor parcela</option>
-        <option value="credito">Maior crédito</option>
-        <option value="credito-asc">Menor crédito</option>
-      </select>
-      <button class="limpar" id="limpar">Limpar filtros</button>
-    </div>
-  </div>
-</div>
-<div class="conta-bar"><b id="conta"></b><div class="ativos" id="ativos"></div>
-  <input type="checkbox" id="modo" checked hidden></div>
-<main>
-  <div class="quadro">
-    <div class="cab">
-      <span>Segmento</span><span>Administradora</span>
-      <span class="dir">Valor do crédito</span><span class="dir">Entrada</span>
-      <span class="dir">Parcelas</span><span class="dir">Valor das parcelas</span>
-      <span class="dir">Custo total</span><span></span>
-    </div>
-    <ul id="lista"></ul>
-  </div>
-  <button id="mais" hidden></button>
-  <div id="vazio"><b>Nenhuma carta com esses filtros</b>
-    Tente outra faixa de crédito ou limpe os filtros.</div>
-</main>'''
-
-
-def pagina_cliente(cartas, cfg, equipe, quando):
-    faq = "".join(f'<details><summary>{html.escape(q["p"])}</summary>'
-                  f'<p>{html.escape(q["r"])}</p></details>'
-                  for q in cfg.get("faq") or [])
+    email = (cfg.get("email_parceiros") or "").strip()
+    if not email:
+        raise SystemExit("config.json: falta 'email_parceiros' (para onde vai o "
+                         "formulário 'Seja parceiro').")
     out = L.montar({
-        "cartas": cartas, "cfg": cfg, "equipe": equipe, "rot": P.SEG_ROTULO,
-        "logo": P.logo_base64(), "zap_svg": P.ZAP_SVG,
-        "filtros_html": filtros_e_lista(cartas), "faq_html": faq,
-        "js_catalogo": js_catalogo(cartas, equipe), "css_catalogo": P.CSS,
-        "quando": quando})
-
-    # Comentários de CSS/JS/HTML explicam o site do parceiro ("modo cliente
-    # some com a comissão"...). Úteis no código, ruins no "ver código-fonte"
-    # do cliente. Saem todos.
-    out = re.sub(r"/\*.*?\*/", "", out, flags=re.S)
-    out = re.sub(r"<!--.*?-->\n?", "", out, flags=re.S)
+        "cartas": cartas, "cartas_json": dados_js(cartas, idx),
+        "regras_json": json.dumps(regras, ensure_ascii=False),
+        "cfg": cfg, "equipe": equipe, "logo": P.logo_base64(),
+        "quando": quando, "email_form": email})
 
     # Rede de segurança: nada de comissão ou de fornecedor na página final.
-    baixo = out.lower()
     # Os nomes dos fornecedores não ficam no código: vêm do Secret
     # TERMOS_PROIBIDOS (separados por vírgula), mais o domínio do F2_URL.
+    baixo = out.lower()
     extras = [t.strip().lower() for t in
               os.environ.get("TERMOS_PROIBIDOS", "").split(",") if t.strip()]
     host = urlparse(os.environ.get("F2_URL", "")).hostname
-    for proibido in ["comiss", "parceiro", "lume", "cartascontempladas"] + \
+    for proibido in ["comiss", "lume", "cartascontempladas"] + \
             extras + ([host] if host else []):
         m = re.search(r"\b" + re.escape(proibido), baixo)
         if m:
@@ -368,7 +244,7 @@ def main():
     cartas.sort(key=lambda c: c["credito"])
 
     agora = datetime.now(timezone(timedelta(hours=-3)))
-    html = pagina_cliente(cartas, cfg, equipe, agora.strftime("%d/%m/%Y às %Hh%M"))
+    html = pagina_cliente(cartas, cfg, equipe, agora.strftime("%d/%m às %Hh%M"))
     os.makedirs(a.saida, exist_ok=True)
     # fotos vão junto: a página aponta para img/ relativo a ela
     shutil.copytree(os.path.join(AQUI, "img"), os.path.join(a.saida, "img"),
