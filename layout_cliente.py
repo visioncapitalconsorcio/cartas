@@ -212,8 +212,19 @@ select.inp{appearance:none;background:#fff url("data:image/svg+xml,%3Csvg xmlns=
 .barra.on{transform:translate(-50%,0)}
 .barra .t{flex:1;font-size:13.5px;color:#c9cdd4;line-height:1.4}
 .barra .t b{color:#fff;font-size:15px}
-.barra .x{background:none;border:0;color:#c9cdd4;cursor:pointer;font-size:13px;text-decoration:underline}
-@media(max-width:600px){.barra{flex-wrap:wrap}.barra .btn{flex:1}}
+.barra .x{background:none;border:0;color:#c9cdd4;cursor:pointer;font-size:13px;text-decoration:underline;text-align:left}
+.b-acs{display:flex;flex-direction:column;gap:4px}
+.b-regra{display:block;font-size:12px;color:#9aa0aa;margin-top:2px}
+.b-regra.alerta{color:#ffd27a;font-weight:600}
+.tb .jt input:disabled{opacity:.3;cursor:not-allowed}
+@media(max-width:600px){
+  .barra{flex-direction:column;align-items:stretch;gap:10px;padding:14px 16px;bottom:12px}
+  .barra .t{font-size:13px}
+  .b-acs{flex-direction:row;gap:16px}
+  .barra .btn{width:100%}
+  .b-regra:not(.alerta){display:none}
+  body.junta-on .zapf{bottom:190px}
+}
 
 /* detalhe */
 dialog{border:0;border-radius:20px;padding:0;width:min(640px,calc(100% - 24px));max-height:calc(100svh - 32px);
@@ -420,6 +431,7 @@ footer a:hover{color:#fff}
   .tb td.jt{grid-column:1/-1;display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted)}
   .tb td.jt::before{display:none!important}
   .tb td.jt::after{content:"Juntar com outras cartas"}
+  .tb td.jt.off::after{content:"Só junta com a mesma administradora";color:#9aa0aa}
   .tb td.ac{grid-column:1/-1;margin-top:6px}
   .acw{display:grid;grid-template-columns:1fr auto;gap:8px}
   .tb .ac .btn{height:44px}
@@ -472,6 +484,13 @@ PERGUNTA_PRE = {
           "se você se enquadra nas regras da administradora e se o imóvel ou veículo que você quer "
           "comprar é aceito pela carta. Se você não for elegível, não tem nenhum custo. A aprovação "
           "final da transferência é sempre da administradora."),
+}
+
+PERGUNTA_JUNTA = {
+    "p": "Posso juntar duas ou mais cartas?",
+    "r": ("Sim, desde que todas sejam da mesma administradora. Cartas de administradoras "
+          "diferentes não podem ser juntadas. No site, marque \"Juntar\" nas cartas que quer "
+          "somar: depois da primeira, só ficam liberadas as cartas da mesma administradora."),
 }
 
 UFS = "AC AL AP AM BA CE DF ES GO MA MT MS MG PA PB PR PE PI RJ RN RS RO RR SC SP SE TO".split()
@@ -742,8 +761,9 @@ HTML = r"""<!DOCTYPE html>
 <a class="zapf" href="__ZAP_GERAL__" target="_blank" rel="noopener" aria-label="Falar no WhatsApp">__I_zap__</a>
 
 <div class="barra" id="barra" role="region" aria-label="Cartas selecionadas">
-  <div class="t"><b id="b-n">0 cartas</b> · crédito <b id="b-c">R$ 0</b><br>entrada <span id="b-e">R$ 0</span> · parcelas somadas <span id="b-p">R$ 0</span>/mês</div>
-  <button class="x" id="b-x">limpar</button>
+  <div class="t"><b id="b-n">0 cartas</b> · <span id="b-a"></span> · crédito <b id="b-c">R$ 0</b><br>entrada <span id="b-e">R$ 0</span> · parcelas somadas <span id="b-p">R$ 0</span>/mês
+    <small class="b-regra" id="b-regra">Só dá para juntar cartas da mesma administradora.</small></div>
+  <div class="b-acs"><button class="x" id="b-ver">ver só desta administradora</button><button class="x" id="b-x">limpar</button></div>
   <a class="btn b-zap b-sm" id="b-zap" target="_blank" rel="noopener">__I_zap__ Pedir no WhatsApp</a>
 </div>
 
@@ -773,6 +793,8 @@ const linhaParc = c => c.parc ? c.parc : c.parcelas + 'x ' + brl2(c.valorParcela
 const msgCarta = (nome, c) => 'Olá, ' + nome + '! Tenho interesse na carta ' + c.cod + ' (' + ROT[c.seg] + ' · ' + c.adm +
   '): crédito ' + brl(c.credito) + ', entrada ' + brl(c.entradaFinal) + ', ' + linhaParc(c) + '. Ela ainda está disponível? Quero fazer a pré-análise.';
 const JUNTA = new Set();
+const admJunta = () => { const k = JUNTA.values().next().value; const c = k && CARTAS.find(x => x.cod === k); return c ? c.adm : ''; };
+const podeJuntar = c => !JUNTA.size || JUNTA.has(c.cod) || c.adm === admJunta();
 
 /* topo */
 const nav = $('#nav');
@@ -806,7 +828,9 @@ function cartao(c) {
     '<td data-l="Entrada" class="n"><span class="vb">' + brl(c.entradaFinal) + '</span></td>' +
     '<td data-l="Parcelas" class="n pc">' + c.parcelas + 'x ' + brl2(c.valorParcela) + (c.parc ? '<span class="escl">escalonada</span>' : '') + '</td>' +
     '<td data-l="Custo total" class="n"><span class="vb">' + brl(c.custoTotal) + '</span></td>' +
-    '<td class="jt"><input type="checkbox" data-junta="' + c.cod + '" aria-label="Juntar a carta ' + c.cod + ' com outras"' + (JUNTA.has(c.cod) ? ' checked' : '') + '></td>' +
+    (() => { const off = podeJuntar(c) ? '' : ' disabled';
+      return '<td class="jt' + (off ? ' off' : '') + '"' + (off ? ' title="Só dá para juntar cartas da mesma administradora (' + esc(admJunta()) + ')"' : '') +
+        '><input type="checkbox" data-junta="' + c.cod + '" aria-label="Juntar a carta ' + c.cod + ' com outras"' + (JUNTA.has(c.cod) ? ' checked' : '') + off + '></td>'; })() +
     '<td class="ac"><div class="acw"><button class="btn b-pri b-sm" data-abre="' + c.cod + '">Detalhes</button>' +
       '<a class="btn b-zap b-sm" href="' + zapUrl(p.fone, msgCarta(p.nome.split(' ')[0], c)) + '" target="_blank" rel="noopener" aria-label="WhatsApp sobre a carta ' + c.cod + '">' + ICO.zap + '</a></div></td>' +
   '</tr>';
@@ -900,10 +924,28 @@ document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.ma
 const abrePeloHash = () => { const m = location.hash.match(/^#carta-(.+)$/); if (m) abrir(decodeURIComponent(m[1]), true); };
 addEventListener('hashchange', abrePeloHash);
 
-/* juntar cartas */
+/* juntar cartas: só da mesma administradora */
+function avisoJunta(alerta) {
+  const r = $('#b-regra'); r.classList.toggle('alerta', !!alerta);
+  r.textContent = alerta || 'Só dá para juntar cartas da mesma administradora.';
+}
+function atualizaCaixas() {
+  $$('[data-junta]').forEach(i => {
+    const c = porCod(i.dataset.junta), ok = podeJuntar(c), td = i.closest('td');
+    i.disabled = !ok; td.classList.toggle('off', !ok);
+    td.title = ok ? '' : 'Só dá para juntar cartas da mesma administradora (' + admJunta() + ')';
+  });
+}
 document.addEventListener('change', e => {
   const k = e.target.dataset.junta; if (!k) return;
-  e.target.checked ? JUNTA.add(k) : JUNTA.delete(k); barra();
+  const c = porCod(k);
+  if (e.target.checked && !podeJuntar(c)) {
+    e.target.checked = false;
+    avisoJunta('A carta ' + k + ' é da ' + c.adm + '. Só dá para juntar cartas da ' + admJunta() + '.');
+    return;
+  }
+  e.target.checked ? JUNTA.add(k) : JUNTA.delete(k);
+  avisoJunta(); atualizaCaixas(); barra();
 });
 function barra() {
   const cs = [...JUNTA].map(porCod).filter(Boolean);
@@ -912,13 +954,20 @@ function barra() {
   if (!on) return;
   const s = k => cs.reduce((t, c) => t + c[k], 0);
   $('#b-n').textContent = cs.length + (cs.length === 1 ? ' carta' : ' cartas');
+  $('#b-a').textContent = cs[0].adm;
+  $('#b-ver').hidden = F.adm === cs[0].adm;
   $('#b-c').textContent = brl(s('credito')); $('#b-e').textContent = brl(s('entradaFinal'));
   $('#b-p').textContent = brl(s('valorParcela'));
   const p = CFG.equipe[0];
-  $('#b-zap').href = zapUrl(p.fone, 'Olá, ' + p.nome.split(' ')[0] + '! Quero juntar estas cartas: ' + cs.map(c => c.cod).join(', ') +
+  $('#b-zap').href = zapUrl(p.fone, 'Olá, ' + p.nome.split(' ')[0] + '! Quero juntar estas cartas da ' + cs[0].adm + ': ' + cs.map(c => c.cod).join(', ') +
     '. Crédito somado ' + brl(s('credito')) + ', entrada somada ' + brl(s('entradaFinal')) + '. Estão disponíveis?');
 }
-$('#b-x').onclick = () => { JUNTA.clear(); $$('[data-junta]').forEach(i => i.checked = false); barra(); };
+$('#b-x').onclick = () => { JUNTA.clear(); $$('[data-junta]').forEach(i => i.checked = false); avisoJunta(); atualizaCaixas(); barra(); };
+$('#b-ver').onclick = () => {
+  const a = admJunta(); if (!a) return;
+  F.adm = a; $('#adm').value = a; reset();
+  document.getElementById('cartas').scrollIntoView({behavior: 'smooth'});
+};
 
 /* formulário de parceiro */
 const form = $('#form-parc'), rf = $('#f-msg-r');
@@ -989,7 +1038,7 @@ def montar(ctx):
     total_txt = (f"R$ {total / 1e9:.1f} bi".replace(".", ",") if total >= 1e9
                  else f"R$ {round(total / 1e6)} mi")
     adms = sorted({c["adm"] for c in cartas})
-    perguntas = [PERGUNTA_PRE] + list(cfg.get("faq") or [])
+    perguntas = [PERGUNTA_PRE, PERGUNTA_JUNTA] + list(cfg.get("faq") or [])
     faq = "".join(f'<details><summary>{E(q["p"])}</summary><p>{E(q["r"])}</p></details>'
                   for q in perguntas)
     insta = (cfg.get("instagram") or "").lstrip("@")
