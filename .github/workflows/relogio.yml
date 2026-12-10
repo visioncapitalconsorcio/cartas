@@ -1,0 +1,62 @@
+name: Relogio (atualiza a cada 30 min)
+
+# Por que existe: o agendamento (cron) do GitHub atrasa ou pula rodadas em
+# repositorios gratuitos -- em dez/2026 a "Atualizar cartas" rodava so 1 a 3
+# vezes por dia, quando deveria rodar 28. Este relogio fica ligado e dispara
+# a atualizacao de 30 em 30 minutos, das 6h as 20h de Brasilia.
+#
+# Ele nao depende do cron: cada rodada dura ~5h40 e, antes de acabar, liga a
+# proxima (a "corrente"). Os horarios abaixo so religam o relogio se a
+# corrente quebrar (falha do GitHub, cancelamento manual).
+#
+# Em repositorio publico o GitHub Actions nao cobra minutos.
+
+on:
+  schedule:
+    - cron: "7 */3 * * *"     # religar, se a corrente tiver parado
+  workflow_dispatch:          # botao "Run workflow" para ligar na hora
+
+permissions:
+  actions: write              # para disparar a atualizacao e o proprio relogio
+  contents: read
+
+# Um relogio por vez. Se ja houver um rodando, o novo fica na fila e assume
+# quando o atual terminar -- nunca dois disparando ao mesmo tempo.
+concurrency:
+  group: relogio
+  cancel-in-progress: false
+
+jobs:
+  relogio:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    env:
+      GH_TOKEN: ${{ github.token }}
+      REPO: ${{ github.repository }}
+    steps:
+      - name: Disparar a atualizacao a cada 30 min (6h as 20h)
+        run: |
+          fim=$(( $(date +%s) + 340*60 ))
+          while [ "$(date +%s)" -lt "$fim" ]; do
+            agora=$(TZ=America/Sao_Paulo date +%H%M)
+            if [ "$agora" -ge 0600 ] && [ "$agora" -lt 2000 ]; then
+              if gh workflow run atualizar.yml -R "$REPO" --ref main; then
+                echo "$(TZ=America/Sao_Paulo date '+%d/%m %H:%M') atualizacao disparada"
+              else
+                echo "::warning::nao consegui disparar a atualizacao; tento de novo na proxima volta"
+              fi
+            else
+              echo "$(TZ=America/Sao_Paulo date '+%d/%m %H:%M') fora do horario (6h-20h)"
+            fi
+            # espera ate o proximo :00 ou :30, para as rodadas cairem sempre
+            # nos mesmos minutos
+            seg=$(( (30 - $(date +%-M) % 30) * 60 - $(date +%-S) ))
+            [ "$seg" -le 0 ] && seg=1800
+            restante=$(( fim - $(date +%s) ))
+            [ "$seg" -gt "$restante" ] && break
+            sleep "$seg"
+          done
+
+      - name: Passar o bastao para o proximo relogio
+        if: always()
+        run: gh workflow run relogio.yml -R "$REPO" --ref main

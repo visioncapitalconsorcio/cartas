@@ -1,10 +1,9 @@
 name: Atualizar cartas
 
 on:
-  schedule:
-    # A cada 30 min entre 9h e 23h UTC = 6h as 20h de Brasilia.
-    - cron: "*/30 9-23 * * *"
-  workflow_dispatch:        # botao "Run workflow" para rodar na hora
+  # Quem dispara de 30 em 30 min (6h-20h) e o workflow "Relogio"
+  # (relogio.yml). O cron do GitHub atrasava ou pulava rodadas.
+  workflow_dispatch:        # botao "Run workflow" e o Relogio
   push:
     branches: [main]
     paths-ignore:

@@ -35,3 +35,14 @@ Tudo em `config.json`: WhatsApp, Instagram, endereço, CNPJ, horário e o FAQ.
 
 O ID de cota da LuME. Ele é usado só para montar a URL das regras durante a
 execução e descartado em seguida — não existe no `cotas.json` nem no site.
+
+
+## Atualização de 30 em 30 minutos
+
+Quem dispara a "Atualizar cartas" é o workflow **Relogio** (`relogio.yml`):
+ele fica ligado e roda a atualização às :00 e :30, das 6h às 20h de
+Brasília. Cada rodada do relógio dura ~5h40 e liga a próxima antes de
+terminar; um agendamento a cada 3 h religa o relógio se a corrente parar.
+
+- Para pausar: Actions → Relogio → "..." → Disable workflow.
+- Para religar: Enable workflow e depois Run workflow.
