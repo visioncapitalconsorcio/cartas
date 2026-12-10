@@ -42,7 +42,7 @@ LOTE = 60
 # ------------------------------------------------------------ administradoras
 def _chave(s):
     s = unicodedata.normalize("NFKD", s or "").encode("ascii", "ignore").decode()
-    return " ".join(s.upper().replace("-", " ").split())
+    return " ".join(s.upper().replace("-", " ").replace("/", " ").split())
 
 
 # Cada fornecedor escreve o nome do seu jeito ("PORTO SEGURO" x "PORTO",
