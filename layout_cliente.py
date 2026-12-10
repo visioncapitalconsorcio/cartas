@@ -214,6 +214,10 @@ select.inp{appearance:none;background:#fff url("data:image/svg+xml,%3Csvg xmlns=
 .barra .t b{color:#fff;font-size:15px}
 .barra .x{background:none;border:0;color:#c9cdd4;cursor:pointer;font-size:13px;text-decoration:underline;text-align:left}
 .b-acs{display:flex;flex-direction:column;gap:4px}
+.j-aviso{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px;
+  padding:12px 16px;border-radius:12px;background:#eef1f5;border:1px solid #d9dee6;font-size:14px;font-weight:600;color:var(--ink2)}
+.j-aviso[hidden]{display:none}
+.j-aviso .x{background:none;border:0;cursor:pointer;font:inherit;font-size:13px;text-decoration:underline;color:var(--ink)}
 .b-regra{display:block;font-size:12px;color:#9aa0aa;margin-top:2px}
 .b-regra.alerta{color:#ffd27a;font-weight:600}
 .tb .jt input:disabled{opacity:.3;cursor:not-allowed}
@@ -431,7 +435,7 @@ footer a:hover{color:#fff}
   .tb td.jt{grid-column:1/-1;display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted)}
   .tb td.jt::before{display:none!important}
   .tb td.jt::after{content:"Juntar com outras cartas"}
-  .tb td.jt.off::after{content:"Só junta com a mesma administradora";color:#9aa0aa}
+  .tb td.jt.off::after{content:"Só junta mesma administradora e tipo";color:#9aa0aa}
   .tb td.ac{grid-column:1/-1;margin-top:6px}
   .acw{display:grid;grid-template-columns:1fr auto;gap:8px}
   .tb .ac .btn{height:44px}
@@ -488,9 +492,10 @@ PERGUNTA_PRE = {
 
 PERGUNTA_JUNTA = {
     "p": "Posso juntar duas ou mais cartas?",
-    "r": ("Sim, desde que todas sejam da mesma administradora. Cartas de administradoras "
-          "diferentes não podem ser juntadas. No site, marque \"Juntar\" nas cartas que quer "
-          "somar: depois da primeira, só ficam liberadas as cartas da mesma administradora."),
+    "r": ("Sim, desde que todas sejam da mesma administradora e do mesmo tipo: imóvel com "
+          "imóvel, veículo com veículo. Cartas de administradoras ou tipos diferentes não podem "
+          "ser juntadas. No site, marque \"Juntar\" na primeira carta: a tabela passa a mostrar "
+          "só as cartas que podem ser somadas com ela."),
 }
 
 UFS = "AC AL AP AM BA CE DF ES GO MA MT MS MG PA PB PR PE PI RJ RN RS RO RR SC SP SE TO".split()
@@ -615,6 +620,7 @@ HTML = r"""<!DOCTYPE html>
           </select>
         </div>
         <div class="conta"><span><b id="conta">0</b> cartas encontradas</span><span class="ilus">Clique em Detalhes para ver o custo total e as regras da carta.</span></div>
+        <div class="j-aviso" id="j-aviso" hidden><span id="j-txt"></span> <button class="x" id="j-limpar">Limpar seleção e ver todas</button></div>
         <div class="tabela"><table class="tb"><thead><tr>
           <th>Código</th><th>Tipo</th><th>Administradora</th>
           <th class="n" data-o="credito-d">Crédito</th><th class="n" data-o="entrada">Entrada</th>
@@ -762,8 +768,8 @@ HTML = r"""<!DOCTYPE html>
 
 <div class="barra" id="barra" role="region" aria-label="Cartas selecionadas">
   <div class="t"><b id="b-n">0 cartas</b> · <span id="b-a"></span> · crédito <b id="b-c">R$ 0</b><br>entrada <span id="b-e">R$ 0</span> · parcelas somadas <span id="b-p">R$ 0</span>/mês
-    <small class="b-regra" id="b-regra">Só dá para juntar cartas da mesma administradora.</small></div>
-  <div class="b-acs"><button class="x" id="b-ver">ver só desta administradora</button><button class="x" id="b-x">limpar</button></div>
+    <small class="b-regra" id="b-regra">Só dá para juntar cartas da mesma administradora e do mesmo tipo.</small></div>
+  <div class="b-acs"><button class="x" id="b-x">limpar seleção</button></div>
   <a class="btn b-zap b-sm" id="b-zap" target="_blank" rel="noopener">__I_zap__ Pedir no WhatsApp</a>
 </div>
 
@@ -793,8 +799,8 @@ const linhaParc = c => c.parc ? c.parc : c.parcelas + 'x ' + brl2(c.valorParcela
 const msgCarta = (nome, c) => 'Olá, ' + nome + '! Tenho interesse na carta ' + c.cod + ' (' + ROT[c.seg] + ' · ' + c.adm +
   '): crédito ' + brl(c.credito) + ', entrada ' + brl(c.entradaFinal) + ', ' + linhaParc(c) + '. Ela ainda está disponível? Quero fazer a pré-análise.';
 const JUNTA = new Set();
-const admJunta = () => { const k = JUNTA.values().next().value; const c = k && CARTAS.find(x => x.cod === k); return c ? c.adm : ''; };
-const podeJuntar = c => !JUNTA.size || JUNTA.has(c.cod) || c.adm === admJunta();
+const baseJunta = () => { const k = JUNTA.values().next().value; return k ? CARTAS.find(x => x.cod === k) : null; };
+const podeJuntar = c => { const b = baseJunta(); return !b || JUNTA.has(c.cod) || (c.adm === b.adm && c.seg === b.seg); };
 
 /* topo */
 const nav = $('#nav');
@@ -829,7 +835,7 @@ function cartao(c) {
     '<td data-l="Parcelas" class="n pc">' + c.parcelas + 'x ' + brl2(c.valorParcela) + (c.parc ? '<span class="escl">escalonada</span>' : '') + '</td>' +
     '<td data-l="Custo total" class="n"><span class="vb">' + brl(c.custoTotal) + '</span></td>' +
     (() => { const off = podeJuntar(c) ? '' : ' disabled';
-      return '<td class="jt' + (off ? ' off' : '') + '"' + (off ? ' title="Só dá para juntar cartas da mesma administradora (' + esc(admJunta()) + ')"' : '') +
+      return '<td class="jt' + (off ? ' off' : '') + '"' + (off ? ' title="Só dá para juntar cartas de ' + esc(regraTxt(baseJunta())) + '"' : '') +
         '><input type="checkbox" data-junta="' + c.cod + '" aria-label="Juntar a carta ' + c.cod + ' com outras"' + (JUNTA.has(c.cod) ? ' checked' : '') + off + '></td>'; })() +
     '<td class="ac"><div class="acw"><button class="btn b-pri b-sm" data-abre="' + c.cod + '">Detalhes</button>' +
       '<a class="btn b-zap b-sm" href="' + zapUrl(p.fone, msgCarta(p.nome.split(' ')[0], c)) + '" target="_blank" rel="noopener" aria-label="WhatsApp sobre a carta ' + c.cod + '">' + ICO.zap + '</a></div></td>' +
@@ -924,28 +930,61 @@ document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.ma
 const abrePeloHash = () => { const m = location.hash.match(/^#carta-(.+)$/); if (m) abrir(decodeURIComponent(m[1]), true); };
 addEventListener('hashchange', abrePeloHash);
 
-/* juntar cartas: só da mesma administradora */
+/* juntar cartas: só da mesma administradora e do mesmo tipo (imóvel/veículo).
+   Ao marcar a primeira, a tabela passa a mostrar só as cartas que podem ser
+   juntadas com ela; ao limpar, os filtros de antes voltam. */
+let filtrosAntes = null;
+const regraTxt = c => ROT[c.seg].toLowerCase() + ' da ' + c.adm;
 function avisoJunta(alerta) {
   const r = $('#b-regra'); r.classList.toggle('alerta', !!alerta);
-  r.textContent = alerta || 'Só dá para juntar cartas da mesma administradora.';
+  r.textContent = alerta || 'Só dá para juntar cartas da mesma administradora e do mesmo tipo.';
 }
 function atualizaCaixas() {
+  const base = baseJunta();
   $$('[data-junta]').forEach(i => {
     const c = porCod(i.dataset.junta), ok = podeJuntar(c), td = i.closest('td');
     i.disabled = !ok; td.classList.toggle('off', !ok);
-    td.title = ok ? '' : 'Só dá para juntar cartas da mesma administradora (' + admJunta() + ')';
+    td.title = ok ? '' : 'Só dá para juntar cartas de ' + regraTxt(base);
   });
+}
+const CAMPOS = {cmin: '#cmin', cmax: '#cmax', emax: '#emax', pmax: '#pmax'};
+function marcaFiltrosNaTela() {
+  $$('.sg').forEach(x => x.classList.toggle('on', x.dataset.seg === F.seg));
+  $('#adm').value = F.adm; $('#q').value = F.q;
+  Object.entries(CAMPOS).forEach(([k, sel]) => { $(sel).value = F[k] ? F[k].toLocaleString('pt-BR') : ''; });
+  $$('.at').forEach(a => a.classList.toggle('on', a.dataset.f === F.cmin + '-' + F.cmax));
+}
+function filtroDaJuncao(c) {
+  // guarda todos os filtros do cliente e mostra todas as cartas que podem
+  // ser juntadas com a escolhida, sem limite de crédito, entrada ou parcela
+  if (!filtrosAntes) filtrosAntes = {seg: F.seg, adm: F.adm, cmin: F.cmin, cmax: F.cmax, emax: F.emax, pmax: F.pmax, q: F.q};
+  Object.assign(F, {seg: c.seg, adm: c.adm, cmin: 0, cmax: 0, emax: 0, pmax: 0, q: ''});
+  marcaFiltrosNaTela();
+  $('#j-txt').textContent = 'Mostrando só cartas de ' + regraTxt(c) + ', que podem ser juntadas com a carta ' + c.cod + '.';
+  $('#j-aviso').hidden = false;
+  reset();
+  $('#j-aviso').scrollIntoView({behavior: 'smooth', block: 'start'});
+}
+function desfazFiltroDaJuncao() {
+  $('#j-aviso').hidden = true;
+  if (!filtrosAntes) return;
+  Object.assign(F, filtrosAntes); filtrosAntes = null;
+  marcaFiltrosNaTela(); reset();
 }
 document.addEventListener('change', e => {
   const k = e.target.dataset.junta; if (!k) return;
   const c = porCod(k);
   if (e.target.checked && !podeJuntar(c)) {
     e.target.checked = false;
-    avisoJunta('A carta ' + k + ' é da ' + c.adm + '. Só dá para juntar cartas da ' + admJunta() + '.');
+    avisoJunta('A carta ' + k + ' é de ' + regraTxt(c) + '. Só dá para juntar cartas de ' + regraTxt(baseJunta()) + '.');
     return;
   }
+  const primeira = e.target.checked && JUNTA.size === 0;
   e.target.checked ? JUNTA.add(k) : JUNTA.delete(k);
-  avisoJunta(); atualizaCaixas(); barra();
+  avisoJunta(); barra();
+  if (primeira) filtroDaJuncao(c);
+  else if (!JUNTA.size) desfazFiltroDaJuncao();
+  else atualizaCaixas();
 });
 function barra() {
   const cs = [...JUNTA].map(porCod).filter(Boolean);
@@ -954,20 +993,16 @@ function barra() {
   if (!on) return;
   const s = k => cs.reduce((t, c) => t + c[k], 0);
   $('#b-n').textContent = cs.length + (cs.length === 1 ? ' carta' : ' cartas');
-  $('#b-a').textContent = cs[0].adm;
-  $('#b-ver').hidden = F.adm === cs[0].adm;
+  $('#b-a').textContent = ROT[cs[0].seg] + ' · ' + cs[0].adm;
   $('#b-c').textContent = brl(s('credito')); $('#b-e').textContent = brl(s('entradaFinal'));
   $('#b-p').textContent = brl(s('valorParcela'));
   const p = CFG.equipe[0];
-  $('#b-zap').href = zapUrl(p.fone, 'Olá, ' + p.nome.split(' ')[0] + '! Quero juntar estas cartas da ' + cs[0].adm + ': ' + cs.map(c => c.cod).join(', ') +
-    '. Crédito somado ' + brl(s('credito')) + ', entrada somada ' + brl(s('entradaFinal')) + '. Estão disponíveis?');
+  $('#b-zap').href = zapUrl(p.fone, 'Olá, ' + p.nome.split(' ')[0] + '! Quero juntar estas cartas de ' + regraTxt(cs[0]) + ': ' + cs.map(c => c.cod).join(', ') +
+    '. Crédito somado ' + brl(s('credito')) + ', entrada somada ' + brl(s('entradaFinal')) + '. Estão disponíveis? Quero fazer a pré-análise.');
 }
-$('#b-x').onclick = () => { JUNTA.clear(); $$('[data-junta]').forEach(i => i.checked = false); avisoJunta(); atualizaCaixas(); barra(); };
-$('#b-ver').onclick = () => {
-  const a = admJunta(); if (!a) return;
-  F.adm = a; $('#adm').value = a; reset();
-  document.getElementById('cartas').scrollIntoView({behavior: 'smooth'});
-};
+const limpaJuncao = () => { JUNTA.clear(); $$('[data-junta]').forEach(i => i.checked = false); avisoJunta(); barra(); desfazFiltroDaJuncao(); };
+$('#b-x').onclick = limpaJuncao;
+$('#j-limpar').onclick = limpaJuncao;
 
 /* formulário de parceiro */
 const form = $('#form-parc'), rf = $('#f-msg-r');
